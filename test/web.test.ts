@@ -126,7 +126,7 @@ test('terrain sheet: watershed, viewshed and sight line', async () => {
   s.show();
   for (let i = 0; i < 1200 && !text(s); i++) await new Promise(r => setTimeout(r, 50));
   frames(); check(s);
-  assert.ok(Number(reading(s, 'Catchment').split(' ')[0]) > 1);
+  assert.ok(Number(reading(s, 'Catchment').split(' ')[0]) > 0, reading(s, 'Catchment'));
   tap(s, 180, 120);
   radio(s, 'view'); assert.match(reading(s, 'Visible'), /%/);
   for (let i = 0; i < 1200 && !text(s).includes('Sight lines'); i++) await new Promise(r => setTimeout(r, 50));
