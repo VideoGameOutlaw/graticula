@@ -1,0 +1,24 @@
+{
+  "name": "graticula",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Geospatial engine and map workbench in strict TypeScript: geodesy, projections, overlay, routing, vector tiles and Canvas rendering on generated data.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "bin": { "graticula": "dist/src/cli/main.js" },
+  "exports": { ".": "./dist/src/index.js" },
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true});fs.rmSync('site',{recursive:true,force:true})\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build:lib": "tsc -p tsconfig.json",
+    "build:site": "node tools/build-site.mjs",
+    "build": "npm run build:lib && npm run build:site",
+    "test": "npm run build:lib && node --test --test-concurrency=4 \"dist/test/*.test.js\"",
+    "oracle": "npm run build:lib && node tools/run-oracle.mjs",
+    "mutants": "npm run build:lib && node tools/mutants.mjs",
+    "bench": "npm run build:lib && node dist/test/bench.js",
+    "serve": "node tools/serve.mjs"
+  },
+  "devDependencies": { "@types/node": "^22.10.0", "typescript": "~5.9.3" }
+}
